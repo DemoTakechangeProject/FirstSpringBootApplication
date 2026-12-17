@@ -11,16 +11,6 @@ public class HelloStudentController {
     public String helloStudents(){
         return "Hello Students";
     }
-
-    @GetMapping()
-    public String helloTeacher(){
-        return "Hello Teacher";
-    }
-
-    @GetMapping("/getBook")
-    public String helloBook(){
-        return "Hello Book";
-    }
 }
 // http://localhost:8080/students
 // http://localhost:8080/ end_point
