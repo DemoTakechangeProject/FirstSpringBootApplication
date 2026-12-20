@@ -4,6 +4,8 @@ import com.FirstSpringBootApplication.FirstSpringBootApplication.entity.Teacher;
 import com.FirstSpringBootApplication.FirstSpringBootApplication.service.TeacherService;
 import org.springframework.web.bind.annotation.*;
 
+import java.util.List;
+
 @RestController
 @RequestMapping("/teacher")
 @CrossOrigin(origins = "http://localhost:5173")
@@ -17,8 +19,16 @@ public class TeacherController {
 
     @PostMapping("/add")
     public Teacher addTeacher(@RequestBody Teacher teacher){
-        Teacher return_obj = teacherService.addTeacher(teacher);
-        return return_obj;
+//        Teacher return_obj = teacherService.addTeacher(teacher);
+//        return return_obj;
+
+          return teacherService.addTeacher(teacher);
+    }
+
+    // Get all teacher record
+    @GetMapping("/all")
+    public List<Teacher> getTeachers(){
+        return teacherService.getAllTeacher();
     }
 }
 

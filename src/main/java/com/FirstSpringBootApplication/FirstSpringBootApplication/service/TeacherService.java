@@ -3,6 +3,8 @@ import com.FirstSpringBootApplication.FirstSpringBootApplication.entity.Teacher;
 import com.FirstSpringBootApplication.FirstSpringBootApplication.repository.TeacherRepository;
 import org.springframework.stereotype.Service;
 
+import java.util.List;
+
 @Service
 public class TeacherService {
     private final TeacherRepository teacherRepository;
@@ -13,8 +15,14 @@ public class TeacherService {
 
     // Add teacher method
     public Teacher addTeacher(Teacher teacher){
-        Teacher teacherReturn = teacherRepository.save(teacher);
-        return teacherReturn;
+//        Teacher teacherReturn = teacherRepository.save(teacher);
+//        return teacherReturn;
+
+        return teacherRepository.save(teacher);
+    }
+
+    public List<Teacher> getAllTeacher(){
+        return teacherRepository.findAll();
     }
 }
 
