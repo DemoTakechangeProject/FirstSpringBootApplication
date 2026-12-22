@@ -24,6 +24,10 @@ public class TeacherService {
     public List<Teacher> getAllTeacher(){
         return teacherRepository.findAll();
     }
+
+    public Teacher getSingleTeacher(int tid){
+        return teacherRepository.findById(tid).orElse(null);
+    }
 }
 
 //{

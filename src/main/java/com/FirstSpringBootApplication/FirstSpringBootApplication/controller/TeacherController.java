@@ -30,7 +30,15 @@ public class TeacherController {
     public List<Teacher> getTeachers(){
         return teacherService.getAllTeacher();
     }
+
+    @GetMapping("/findbyid/{tid}")
+    public Teacher getTeacherById(@PathVariable int tid)
+    {
+        return teacherService.getSingleTeacher(tid);
+    }
 }
+
+// http://localhost:8080/teacher/findbyid/101
 
 //{ /teacher/add
 //    teacherId:101,
