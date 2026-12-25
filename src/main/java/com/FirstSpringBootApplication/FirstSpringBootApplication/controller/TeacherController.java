@@ -36,6 +36,14 @@ public class TeacherController {
     {
         return teacherService.getSingleTeacher(tid);
     }
+
+    @DeleteMapping("/delete/{tid}")// 101
+    public String deleteTeacher(@PathVariable int tid){ // tid = 101
+        if(teacherService.deleteTeacherRecord(tid)) {
+            return "Teacher deleted successfully!";
+        }
+        return "";
+    }
 }
 
 // http://localhost:8080/teacher/findbyid/101

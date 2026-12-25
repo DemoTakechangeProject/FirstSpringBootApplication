@@ -28,6 +28,15 @@ public class TeacherService {
     public Teacher getSingleTeacher(int tid){
         return teacherRepository.findById(tid).orElse(null);
     }
+
+    public boolean deleteTeacherRecord(int tid){ // tid = 101
+//        if(!teacherRepository.existsById(tid)){
+//            return false;
+//        }
+
+        teacherRepository.deleteById(tid); // tid = 101
+        return true;
+    }
 }
 
 //{
